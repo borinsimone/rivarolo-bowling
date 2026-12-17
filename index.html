@@ -5,12 +5,47 @@
     content="width=device-width,initial-scale=1"
   />
   <title>Rivarolo Bowling • Piste, giochi e compleanni</title>
+  <script>
+    // Run before layout so reloads don't first paint at the saved scroll offset.
+    const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+    if (
+      /\/(index\.html)?$/.test(location.pathname) &&
+      navigationType !== "back_forward"
+    ) {
+      if (
+        location.hash === "#giochi" ||
+        (navigationType === "reload" && location.hash === "#attivita")
+      ) {
+        history.replaceState(
+          history.state,
+          "",
+          location.pathname + location.search
+        );
+      }
+      if (!location.hash) {
+        history.scrollRestoration = "manual";
+        addEventListener(
+          "pageshow",
+          () => {
+            requestAnimationFrame(() => {
+                if (navigationType === "reload" && !location.hash) {
+                  window.scrollTo({ top: 0, behavior: "instant" });
+                }
+              history.scrollRestoration = "auto";
+            });
+          },
+          { once: true }
+        );
+      }
+    }
+  </script>
   <link rel="stylesheet" href="./style.css" />
   <body>
     <header>
       <a class="brand" href="#">Bowling<br />Rivarolo</a>
       <nav id="links">
-        <a href="#giochi">Attività</a><a href="./compleanni.html">Compleanni</a
+        <a href="#attivita">Attività</a
+        ><a href="./compleanni.html">Compleanni</a
         ><a href="#info">Orari e prezzi</a><a href="#contatti">Contatti</a>
       </nav>
       <button data-book="Bowling">Prenota ↗</button
@@ -33,7 +68,7 @@
         <h1>Rivarolo<br /><span>Bowling</span></h1>
         <a class="btn" href="#info">Orari e prezzi ↓</a>
       </section>
-      <section class="row" id="giochi">
+      <section class="row" id="attivita">
         <div>
           <h2>12 piste<br />da bowling</h2>
           <p>Sponde automatiche per i più piccoli. Scarpe e calze incluse.</p>

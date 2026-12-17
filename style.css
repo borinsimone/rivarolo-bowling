@@ -620,7 +620,7 @@ aside a:hover,
     overflow: clip;
   }
   .service img,
-  #giochi img.enter {
+  #attivita img.enter {
     animation: uncover 720ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
   .service h1 {

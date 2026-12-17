@@ -94,7 +94,7 @@ for (const [slug, title, image, kicker, price, description, extra] of pages) {
         "<title>" + title + " | Rivarolo Bowling</title>"
       )
       .replaceAll('href="#"', 'href="./index.html"')
-      .replaceAll('href="#giochi"', 'href="./index.html#giochi"')
+      .replaceAll('href="#attivita"', 'href="./index.html#attivita"')
       .replaceAll('href="#info"', 'href="./index.html#info"')
       .replaceAll(
         'data-book="Bowling"',

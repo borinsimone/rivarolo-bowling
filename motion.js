@@ -1,6 +1,6 @@
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const entrances = document.querySelectorAll(
-  "#giochi div, #giochi img, .pair b, .below h2, #feste div, .party > div"
+  "#attivita div, #attivita img, .pair b, .below h2, #feste div, .party > div"
 );
 const layers = [...document.querySelectorAll(".hero, .pair")].map(
   (section) => ({
