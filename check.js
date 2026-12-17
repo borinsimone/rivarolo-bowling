@@ -22,8 +22,8 @@ try {
       .toFile(width + ".png");
   }
   await page.click("#menu");
-  await page.click('nav a[href="#feste"]');
-  await page.click("#feste button");
+  await page.click('nav a[href="./compleanni.html"]');
+  await page.click("main [data-book]");
   assert.equal(await page.inputValue("select[name=activity]"), "Compleanno");
   await page.fill("[name=name]", "TEST STRIKE");
   await page.fill("[name=phone]", "0000000000");

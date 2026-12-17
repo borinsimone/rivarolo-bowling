@@ -18,6 +18,14 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") toggle(false);
 });
 const { activity, day, time } = form.elements;
+const guests = $("#guests");
+if (guests)
+  guests.oninput = () => {
+    $("output").textContent =
+      guests.value && guests.validity.valid
+        ? guests.valueAsNumber * 12 + " €"
+        : "Indica da 1 a 99 persone";
+  };
 activities.forEach((a) => activity.add(new Option(a, a)));
 function update() {
   const list = slots(day.value);
@@ -28,11 +36,19 @@ function update() {
   $("form button").disabled = !list.length;
 }
 day.onchange = update;
+const online = import.meta.env.VITE_PAGES === "true";
+if (online) {
+  $("form p").textContent =
+    "Prepara la richiesta e inviala dalla tua app di posta. Attendi la conferma del locale.";
+  $("form button").textContent = "Prepara email";
+}
 document.querySelectorAll("[data-book]").forEach(
   (btn) =>
     (btn.onclick = () => {
       toggle(false);
       form.reset();
+      if (guests && guests.value && guests.validity.valid)
+        form.elements.people.value = guests.value;
       form.hidden = false;
       $("#result").textContent = "";
       activity.value = btn.dataset.book;
@@ -43,7 +59,7 @@ document.querySelectorAll("[data-book]").forEach(
       day.value = date.toISOString().slice(0, 10);
       update();
       dialog.showModal();
-    }),
+    })
 );
 $("#close").onclick = () => dialog.close();
 form.onsubmit = async (e) => {
@@ -52,6 +68,49 @@ form.onsubmit = async (e) => {
   data.people = Number(data.people);
   data.phone = data.phone.replaceAll(" ", "");
   const result = $("#result");
+  if (online) {
+    if (
+      !data.name.trim() ||
+      !/^\+?\d{6,15}$/.test(data.phone) ||
+      !slots(data.day).includes(data.time)
+    ) {
+      result.textContent = "Controlla nome, telefono e orario.";
+      return;
+    }
+    const body =
+      "Buongiorno, vorrei chiedere disponibilità per " +
+      data.activity +
+      " il " +
+      data.day.split("-").reverse().join("/") +
+      " alle " +
+      data.time +
+      " per " +
+      data.people +
+      " persone. Grazie, " +
+      data.name +
+      " (" +
+      data.phone +
+      ").";
+    const mail = document.createElement("a");
+    mail.href =
+      "mailto:rivarolobowling@libero.it?subject=Richiesta%20disponibilit%C3%A0&body=" +
+      encodeURIComponent(body);
+    mail.textContent = "Apri la posta ↗";
+    const call = document.createElement("a");
+    call.href = "tel:+39012427958";
+    call.textContent = "Chiama 0124 27958";
+    result.replaceChildren(
+      body,
+      document.createElement("br"),
+      mail,
+      " · ",
+      call,
+      document.createElement("br"),
+      "Se la posta non si apre, copia il testo e scrivi a rivarolobowling@libero.it."
+    );
+    form.hidden = true;
+    return;
+  }
   $("form button").disabled = true;
   result.textContent = "Invio…";
   try {
@@ -64,7 +123,7 @@ form.onsubmit = async (e) => {
       throw Error(
         res.status === 400
           ? "Controlla nome, telefono e orario."
-          : "Invio non riuscito. Riprova più tardi.",
+          : "Invio non riuscito. Riprova più tardi."
       );
     const { id } = await res.json();
     form.hidden = true;

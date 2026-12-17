@@ -6,9 +6,7 @@
   --navy: #061e56;
   --angle: 4vw;
   color: var(--navy);
-  font:
-    500 17px "DM Sans",
-    sans-serif;
+  font: 500 17px "DM Sans", sans-serif;
   scroll-behavior: smooth;
 }
 body,
@@ -31,9 +29,7 @@ button,
   color: white;
   padding: 14px 25px;
   border-radius: 7px;
-  transition:
-    background 0.2s,
-    transform 0.25s;
+  transition: background 0.2s, transform 0.25s;
 }
 button:hover,
 .btn:hover {
@@ -135,9 +131,7 @@ h1,
 h2,
 .pair b,
 strong {
-  font:
-    italic 900 clamp(42px, 5vw, 95px)/0.93 "Barlow Condensed",
-    sans-serif;
+  font: italic 900 clamp(42px, 5vw, 95px) / 0.93 "Barlow Condensed", sans-serif;
   text-transform: uppercase;
 }
 h1 {
@@ -202,7 +196,7 @@ h1 span {
   transform: skewX(13deg) skewY(2deg) scale(1.17);
   transition: scale 0.55s;
 }
-.pair button:hover img {
+.pair a:hover img {
   scale: 1.08;
 }
 .hero,
@@ -210,7 +204,7 @@ h1 span {
   z-index: 1;
   position: relative;
 }
-.pair button:focus-visible {
+.pair a:focus-visible {
   outline-offset: -7px;
 }
 .pair b {
@@ -455,6 +449,158 @@ button:disabled {
   dialog {
     padding: 20px;
     font-size: 16px;
+  }
+}
+.hours,
+aside,
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 13px 4%;
+  font-size: 15px;
+}
+.hours {
+  background: #edf3ff;
+}
+.hours b {
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.hours span {
+  padding: 0 20px;
+  border-inline: 1px solid #afbddc;
+}
+.row .btn {
+  display: inline-block;
+}
+#feste .btn {
+  background: white;
+  color: var(--blue);
+}
+#feste img,
+.service img[src*="festa"] {
+  object-position: center 65%;
+}
+.back {
+  justify-content: start;
+  padding: 22px 6%;
+}
+.service,
+.party,
+.spaces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.service {
+  background: var(--blue);
+  color: white;
+}
+.service div,
+.party > div {
+  padding: 5vw 6vw;
+}
+.service h1 {
+  position: static;
+  font-size: clamp(56px, 7vw, 110px);
+  text-shadow: none;
+  margin: 20px 0 0;
+  overflow-wrap: anywhere;
+}
+.service img {
+  min-height: 0;
+  max-height: 740px;
+  clip-path: polygon(13% 0, 100% 0, 100% 100%, 0 100%);
+}
+.service button,
+.service .btn {
+  display: inline-block;
+  background: white;
+  color: var(--blue);
+  margin-top: 10px;
+}
+.service strong {
+  background: none;
+  color: white;
+  padding: 0;
+}
+.details p,
+details {
+  line-height: 1.55;
+  max-width: 48ch;
+}
+.party h2 {
+  font-size: clamp(36px, 4vw, 70px);
+}
+.party input {
+  width: 90px;
+  display: inline-block;
+  margin: 12px;
+}
+output {
+  display: block;
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--blue);
+}
+details {
+  padding: 16px 0;
+  border-bottom: 1px solid #ccd3de;
+}
+summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+.spaces {
+  margin: 0 6%;
+  gap: 16px;
+}
+.spaces div {
+  background: #edf3ff;
+  aspect-ratio: 3;
+}
+aside {
+  padding-block: 38px;
+  gap: 20px 32px;
+}
+aside a:hover,
+.back:hover {
+  text-decoration: underline;
+}
+#result {
+  overflow-wrap: anywhere;
+}
+#result a {
+  display: inline-block;
+  text-decoration: underline;
+  padding: 12px 0;
+}
+@media (max-width: 760px) {
+  .hours {
+    font-size: 13px;
+    gap: 4px 12px;
+  }
+  .hours span {
+    padding: 0;
+    border: none;
+  }
+  .service,
+  .party {
+    display: block;
+  }
+  .service div,
+  .party > div {
+    padding: 32px 6%;
+  }
+  .service img {
+    height: 65vw;
+    clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+  }
+  .row .btn {
+    font-size: 14px;
+    padding: 13px 9px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
