@@ -31,8 +31,16 @@ try {
       width
     );
     const bounds = await page.locator("main").boundingBox();
-    assert.equal(bounds.width, Math.min(1024, width));
-    assert.equal(bounds.x, (width - bounds.width) / 2);
+    assert.equal(bounds.width, width);
+    assert.equal(bounds.x, 0);
+    const header = await page.locator("header").boundingBox();
+    assert.equal(header.width, width);
+    if (width >= 1200) {
+      const logo = await page.locator("header .brand").boundingBox();
+      const book = await page.locator("header [data-book]").boundingBox();
+      assert.equal(logo.x, (width - 1024) / 2);
+      assert.equal(book.x + book.width - logo.x, 1024);
+    }
     await sharp(await page.screenshot())
       .resize(width > 600 ? 540 : 240)
       .png()

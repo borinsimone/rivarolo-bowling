@@ -43,7 +43,8 @@
   height: 24px;
 }
 :root {
-  background: #f0f3f9;
+  --content: 1024px;
+  --gutter: max(5%, (100% - var(--content)) / 2);
   --blue: #12399c;
   --navy: #061e56;
   --angle: 4cqw;
@@ -57,8 +58,6 @@ h2 {
   margin: 0;
 }
 body {
-  max-width: 1024px;
-  margin-inline: auto;
   container-type: inline-size;
   background: white;
 }
@@ -102,7 +101,7 @@ header,
 footer {
   background: var(--navy);
   color: white;
-  padding: 16px 6%;
+  padding: 16px var(--gutter);
   justify-content: space-between;
   position: relative;
   z-index: 3;
@@ -114,7 +113,7 @@ footer {
   letter-spacing: -1px;
 }
 nav {
-  gap: 3cqw;
+  gap: min(3cqw, 36px);
 }
 nav a:hover,
 footer a:hover {
@@ -178,7 +177,7 @@ h1,
 h2,
 .pair b,
 strong {
-  font: italic 900 clamp(42px, 5cqw, 95px) / 0.93 "Barlow Condensed", sans-serif;
+  font: italic 900 clamp(42px, 5cqw, 64px) / 0.93 "Barlow Condensed", sans-serif;
   text-transform: uppercase;
 }
 h1 {
@@ -207,11 +206,11 @@ h1 span {
   min-height: 32cqw;
 }
 .row div {
-  width: 43%;
-  padding: 6cqw 3cqw 5cqw 7cqw;
+  width: calc(50% - min(7cqw, 72px));
+  padding: 6cqw min(3cqw, 32px) 5cqw var(--gutter);
 }
 .row img {
-  width: 57%;
+  width: calc(50% + min(7cqw, 72px));
   height: clamp(390px, 36cqw, 740px);
   clip-path: polygon(17% 0, 100% 0, 100% 100%, 0 100%);
 }
@@ -258,7 +257,7 @@ h1 span {
   position: absolute;
   bottom: 9%;
   left: 16%;
-  font-size: 4cqw;
+  font-size: min(4cqw, 52px);
   background: white;
   color: var(--blue);
   padding: 6px 20px;
@@ -284,7 +283,7 @@ h1 span {
   align-self: stretch;
 }
 #feste div {
-  padding: 7cqw 5cqw 5cqw 1cqw;
+  padding: 7cqw var(--gutter) 5cqw min(1cqw, 12px);
 }
 strong {
   font-size: 30px;
@@ -306,7 +305,7 @@ strong {
   color: var(--blue);
 }
 #info {
-  padding: 5cqw 7%;
+  padding: 5cqw var(--gutter);
   gap: 7%;
   align-items: start;
 }
@@ -533,7 +532,7 @@ aside,
 }
 .back {
   justify-content: start;
-  padding: 22px 6%;
+  padding: 22px var(--gutter);
 }
 .service,
 .party,
@@ -551,7 +550,7 @@ aside,
 }
 .service h1 {
   position: static;
-  font-size: clamp(56px, 7cqw, 110px);
+  font-size: clamp(56px, 7cqw, 78px);
   text-shadow: none;
   margin: 20px 0 0;
   overflow-wrap: anywhere;
@@ -623,6 +622,44 @@ aside a:hover,
   display: inline-block;
   text-decoration: underline;
   padding: 12px 0;
+}
+@media (min-width: 761px) {
+  .service,
+  .party {
+    padding-inline: var(--gutter);
+  }
+  .service div,
+  .party > div {
+    padding: min(5cqw, 60px) 0;
+  }
+  .service div {
+    padding-right: 28px;
+  }
+  .service img {
+    width: calc(100% + max(5cqw, (100cqw - var(--content)) / 2));
+    min-width: 0;
+  }
+  .service {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: clip;
+  }
+  .party {
+    gap: 6%;
+  }
+  .spaces {
+    margin-inline: var(--gutter);
+  }
+  aside {
+    padding-inline: var(--gutter);
+  }
+}
+@media (min-width: 1120px) {
+  .pair > :first-child b {
+    left: calc(55cqw - 490px);
+  }
+  .pair > :last-child b {
+    left: 80px;
+  }
 }
 @media (max-width: 760px) {
   .hours {
