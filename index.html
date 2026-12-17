@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="it">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Rivarolo Bowling • Piste, giochi e compleanni</title>
+  <link rel="stylesheet" href="./style.css" />
+  <body>
+    <header>
+      <a class="brand" href="#">Bowling<br />Rivarolo</a>
+      <nav id="links">
+        <a href="#giochi">Attività</a><a href="#feste">Compleanni</a
+        ><a href="#info">Orari e prezzi</a><a href="#contatti">Contatti</a>
+      </nav>
+      <button data-book="Bowling">Prenota ↗</button
+      ><button
+        id="menu"
+        aria-label="Menu"
+        aria-controls="links"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </header>
+    <main>
+      <section class="hero">
+        <img src="./strike.webp" alt="" fetchpriority="high" />
+        <h1>Rivarolo<br /><span>Bowling</span></h1>
+        <a class="btn" href="#info">Orari e prezzi ↓</a>
+      </section>
+      <section class="row" id="giochi">
+        <div>
+          <h2>12 piste<br />da bowling</h2>
+          <p>Sponde automatiche per i più piccoli. Scarpe e calze incluse.</p>
+          <button data-book="Bowling">Prenota una pista ↗</button>
+        </div>
+        <img src="./pistaBowling.webp" alt="Piste di Rivarolo" />
+      </section>
+      <section class="pair">
+        <button data-book="Biliardo">
+          <img loading="lazy" src="./carambola2.webp" alt="" /><b
+            >Biliardo ↗</b
+          ></button
+        ><button data-book="Ping pong">
+          <img loading="lazy" src="./pingPong.webp" alt="" /><b>Ping pong ↗</b>
+        </button>
+      </section>
+      <section class="below">
+        <h2>Al piano di sotto</h2>
+        6 biliardi e 2 tavoli da ping pong
+      </section>
+      <section class="pair">
+        <article>
+          <img
+            loading="lazy"
+            src="./salaGiochiAvanti1.webp"
+            alt="Giochi a premi"
+          /><b>Sala giochi</b>
+        </article>
+        <article>
+          <img loading="lazy" src="./bar2.webp" alt="Bancone del bar" /><b
+            >Bar</b
+          >
+        </article>
+      </section>
+      <section class="row" id="feste">
+        <img
+          loading="lazy"
+          src="./festa.webp"
+          alt="Amici festeggiano in pista"
+        />
+        <div>
+          <h2>Compleanno<br />in pista</h2>
+          <strong>12 € a persona</strong>
+          <p>
+            Una partita, tavolo allestito, bibita e patatine. Cinque gettoni per
+            chi festeggia e uno per ogni invitato. Puoi portare la torta!
+          </p>
+          <button data-book="Compleanno">Organizza la festa ↗</button>
+        </div>
+      </section>
+      <a class="review" href="https://maps.google.com/?cid=4060281175657234126"
+        >4,4 su 5 su Google <span>Leggi le recensioni ↗</span></a
+      >
+      <section id="info">
+        <div>
+          <h2>Orari</h2>
+          <table>
+            <tr>
+              <th>Lun e mar</th>
+              <td>Chiuso</td>
+            </tr>
+            <tr>
+              <th>Mer–ven e dom</th>
+              <td>20:30–01:00</td>
+            </tr>
+            <tr>
+              <th>Sabato</th>
+              <td>20:30–02:00</td>
+            </tr>
+          </table>
+        </div>
+        <div>
+          <h2>Prezzi</h2>
+          <table>
+            <tr>
+              <th>Attività</th>
+              <th>Mer–gio</th>
+              <th>Ven–dom</th>
+            </tr>
+            <tr>
+              <th>Bowling</th>
+              <td>6 €</td>
+              <td>7 €</td>
+            </tr>
+            <tr>
+              <th>Biliardo e ping pong</th>
+              <td>12 €/h</td>
+              <td>14 €/h</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer id="contatti">
+      <a class="brand" href="#">Bowling<br />Rivarolo</a
+      ><a
+        href="https://www.google.com/maps/dir/?api=1&destination=45.3122769,7.7401087"
+        >Corso Re Arduino 87, Rivarolo Canavese ↗</a
+      ><a href="tel:+39012427958">0124 27958</a
+      ><button data-book="Bowling">Prenota ↗</button>
+    </footer>
+    <dialog aria-labelledby="tit">
+      <button id="close" aria-label="Chiudi">×</button>
+      <h2 id="tit">Prenota</h2>
+      <form>
+        <p>
+          Demo locale. Usa dati di prova. La richiesta richiede conferma del
+          gestore.
+        </p>
+        <label>Attività<select name="activity"></select></label>
+        <label
+          >Persone<input
+            type="number"
+            name="people"
+            min="1"
+            max="99"
+            required
+            value="2"
+        /></label>
+        <label>Data<input type="date" name="day" required /></label>
+        <label>Arrivo<select name="time" required></select></label>
+        <small id="hint"></small>
+        <label
+          >Nome<input
+            name="name"
+            maxlength="60"
+            required
+            autocomplete="given-name"
+            pattern=".*\S.*"
+        /></label>
+        <label
+          >Telefono<input
+            name="phone"
+            type="tel"
+            required
+            autocomplete="tel"
+            pattern="[+]?[0-9 ]{6,20}"
+        /></label>
+        <button>Invia richiesta</button>
+      </form>
+      <p id="result" role="status"></p>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

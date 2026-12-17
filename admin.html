@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Gestione richieste</title>
+  <style>
+    body {
+      font: 17px system-ui;
+      color: #061e56;
+      max-width: 880px;
+      margin: 5% auto;
+      padding: 16px;
+    }
+    article {
+      border-top: 1px solid #ccc;
+      padding: 20px 0;
+    }
+    button {
+      background: #12399c;
+      color: white;
+      border: 0;
+      padding: 14px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    button:last-child {
+      background: #892633;
+    }
+  </style>
+  <h1>Richieste di prenotazione</h1>
+  <p>
+    Verifica la disponibilità e chiama il cliente per comunicare l’esito.
+    Nessuna notifica automatica.
+  </p>
+  <button onclick="location.reload()">Aggiorna</button>
+  <main></main>
+  <script type="module">
+    const main = document.querySelector("main");
+    const rows = await fetch("/api/admin").then((r) => r.json());
+    if (!rows.length) main.textContent = "Nessuna richiesta.";
+    for (const r of rows) {
+      const el = document.createElement("article");
+      const title = document.createElement("h2");
+      title.textContent =
+        "#" + r.id + " · " + r.day + " · " + r.time + " · " + r.status;
+      const tel = document.createElement("a");
+      tel.href = "tel:" + r.phone;
+      tel.textContent = r.phone;
+      el.append(
+        title,
+        r.activity + " · " + r.people + " persone · " + r.name + " · ",
+        tel,
+        document.createElement("p"),
+      );
+      for (const status of [
+        "Confermata",
+        "Rifiutata",
+        "In attesa",
+        "Elimina",
+      ]) {
+        const btn = document.createElement("button");
+        btn.textContent = status;
+        btn.disabled = status === r.status;
+        btn.onclick = async () => {
+          if (status === "Elimina" && !confirm("Eliminare la richiesta?"))
+            return;
+          const response = await fetch("/api/admin/" + r.id, {
+            method: status === "Elimina" ? "DELETE" : "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status }),
+          });
+          if (response.ok) location.reload();
+          else alert("Operazione non riuscita. Aggiorna la pagina.");
+        };
+        el.append(btn);
+      }
+      main.append(el);
+    }
+  </script>
+</html>

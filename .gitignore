@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.impeccable/
+data/
+.env
+public/*.jpg
+*.png
+shots/
+
+raw/
