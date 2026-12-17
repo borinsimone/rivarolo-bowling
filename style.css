@@ -1,6 +1,47 @@
 * {
   box-sizing: border-box;
 }
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.14em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.icon.diagonal {
+  transform: rotate(-45deg);
+}
+.icon.left {
+  transform: rotate(180deg);
+}
+.icon.down {
+  transform: rotate(90deg);
+}
+.pair .icon {
+  width: 0.78em;
+  height: 0.78em;
+  vertical-align: baseline;
+}
+#menu[aria-expanded="true"] use:first-child,
+#menu[aria-expanded="false"] use:last-child {
+  display: none;
+}
+#menu,
+#close {
+  min-height: 44px;
+}
+#menu .icon,
+#close .icon {
+  display: block;
+  margin: auto;
+  width: 24px;
+  height: 24px;
+}
 :root {
   --blue: #12399c;
   --navy: #061e56;

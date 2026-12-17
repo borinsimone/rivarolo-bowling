@@ -11,7 +11,7 @@ const menu = $("#menu"),
 function toggle(open) {
   nav.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", open);
-  menu.textContent = open ? "×" : "☰";
+  menu.setAttribute("aria-label", open ? "Chiudi menu" : "Menu");
 }
 menu.onclick = () => toggle(!nav.classList.contains("open"));
 nav.onclick = () => toggle(false);
@@ -96,7 +96,11 @@ form.onsubmit = async (e) => {
     mail.href =
       "mailto:rivarolobowling@libero.it?subject=Richiesta%20disponibilit%C3%A0&body=" +
       encodeURIComponent(body);
-    mail.textContent = "Apri la posta ↗";
+    mail.textContent = "Apri la posta ";
+    mail.insertAdjacentHTML(
+      "beforeend",
+      '<svg aria-hidden="true" class="icon diagonal"><use href="#arrow"/></svg>'
+    );
     const call = document.createElement("a");
     call.href = "tel:+39012427958";
     call.textContent = "Chiama 0124 27958";

@@ -60,14 +60,19 @@ for (const [slug, title, image, kicker, price, description, extra] of pages) {
   const party = slug === "compleanni";
   const book = party ? "Compleanno" : title;
   const action = ["bar", "sala-giochi"].includes(slug)
-    ? '<a class="btn" href="tel:+39012427958">Chiama il locale ↗</a>'
-    : '<button data-book="' + book + '">Richiedi disponibilità ↗</button>';
+    ? '<a class="btn" href="tel:+39012427958">Chiama il locale <svg aria-hidden="true" class="icon"><use href="#phone"/></svg></a>'
+    : '<button data-book="' +
+      book +
+      '">Richiedi disponibilità <svg aria-hidden="true" class="icon diagonal"><use href="#arrow"/></svg></button>';
   const more = pages
     .filter(([id]) => id !== slug)
-    .map(([id, name]) => '<a href="./' + id + '.html">' + name + " ↗</a>")
+    .map(
+      ([id, name]) =>
+        `<a href="./${id}.html">${name} <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>`
+    )
     .join("");
   const body = `<main class="details">
- <a class="back" href="./index.html">← Rivarolo Bowling</a>
+ <a class="back" href="./index.html"><svg aria-hidden="true" class="icon left"><use href="#arrow"/></svg> Rivarolo Bowling</a>
  <section class="service"><div><b>${kicker}</b><h1>${title}</h1><strong>${price}</strong><p>${description}</p><p>${extra}</p>${action}</div>
  <img src="./${image}.webp" alt="${title}"></section>
  ${
@@ -84,7 +89,7 @@ for (const [slug, title, image, kicker, price, description, extra] of pages) {
  <div class="spaces" aria-hidden="true"><div></div><div></div></div>`
      : ""
  }
- <aside>${more}<a href="./index.html#info">Orari e prezzi ↓</a></aside></main>`;
+ <aside>${more}<a href="./index.html#info">Orari e prezzi <svg aria-hidden="true" class="icon down"><use href="#arrow"/></svg></a></aside></main>`;
   writeFileSync(
     "dist/" + slug + ".html",
     html
