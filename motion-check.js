@@ -26,7 +26,13 @@ try {
     await page.waitForSelector(".pair b.enter", { timeout: 3000 });
     await page.waitForTimeout(800);
     assert.ok((await drift(".pair img")) !== 0);
-    assert.equal(await page.evaluate(() => document.body.scrollWidth), width);
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      width
+    );
+    const bounds = await page.locator("main").boundingBox();
+    assert.equal(bounds.width, Math.min(1024, width));
+    assert.equal(bounds.x, (width - bounds.width) / 2);
     await sharp(await page.screenshot())
       .resize(width > 600 ? 540 : 240)
       .png()

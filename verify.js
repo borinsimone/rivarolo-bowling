@@ -29,10 +29,13 @@ try {
         await Promise.all([...document.images].map((img) => img.decode()));
       });
       assert.equal(
-        await page.evaluate(() => document.body.scrollWidth),
+        await page.evaluate(() => document.documentElement.scrollWidth),
         width,
         name
       );
+      const bounds = await page.locator("main").boundingBox();
+      assert.equal(bounds.width, Math.min(1024, width));
+      assert.equal(bounds.x, (width - bounds.width) / 2);
       if (name === "compleanni" || name === "biliardo")
         await sharp(await page.screenshot({ fullPage: true }))
           .resize(width > 600 ? 450 : 210)
