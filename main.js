@@ -2,6 +2,7 @@ import "@fontsource/barlow-condensed/latin-900-italic.css";
 import "@fontsource/dm-sans/latin-500.css";
 import "@fontsource/dm-sans/latin-800.css";
 import { activities, slots, rome } from "./slots";
+import "./motion.js";
 const $ = (s) => document.querySelector(s);
 const menu = $("#menu"),
   nav = $("nav"),
